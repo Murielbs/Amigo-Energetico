@@ -21,7 +21,6 @@
 * { box-sizing: border-box; }
 
 body {
-  min-width: 320px;
   min-height: 100vh;
   margin: 0;
   background:
@@ -431,8 +430,9 @@ h2 {
   .hero { gap: 24px; padding: 34px 0 26px; }
   .eyebrow { margin-bottom: 16px; font-size: 8px; }
   h1 {
-    font-size: clamp(40px, 12.5vw, 68px);
-    letter-spacing: -.075em;
+    max-width: 100%;
+    font-size: clamp(34px, 11vw, 64px);
+    letter-spacing: -.07em;
   }
   .hero-description { margin: 16px 0 23px; font-size: 12px; }
   .hero-stats { gap: 14px; }
@@ -459,6 +459,11 @@ h2 {
   .site-footer { grid-template-columns: 1fr; gap: 7px; padding-top: 18px; }
   .footer-rule { display: none; }
   .photo-credit { grid-column: 1; line-height: 1.5; }
+}
+
+@media (max-width: 360px) {
+  .site-shell { width: calc(100% - 24px); }
+  .topbar-tag { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
