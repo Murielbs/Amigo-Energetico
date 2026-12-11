@@ -1,0 +1,221 @@
+.signup-hero {
+  min-height: 445px;
+}
+
+.signup-promise {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #b7baaf;
+  font-size: 11px;
+}
+
+.promise-icon {
+  color: var(--acid);
+  font-size: 15px;
+}
+
+.signup-product-stage .product-row {
+  gap: 14px;
+}
+
+.signup-product-stage .product-card {
+  width: 30%;
+  max-width: 150px;
+}
+
+.signup-product-stage .product-image-wrap {
+  height: 260px;
+  overflow: hidden;
+}
+
+.signup-product-stage .monster-photo .product-image-wrap img,
+.signup-product-stage .mango-photo .product-image-wrap img {
+  object-fit: cover;
+}
+
+.registration-section {
+  padding: 31px 33px 28px;
+}
+
+.registration-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.registration-heading .eyebrow {
+  margin-bottom: 10px;
+}
+
+.registration-number {
+  color: rgba(199, 244, 100, .75);
+  font-family: var(--display);
+  font-size: 46px;
+  font-weight: 500;
+  letter-spacing: -.08em;
+  line-height: 1;
+}
+
+.registration-form {
+  margin-top: 24px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  background: rgba(10, 12, 9, .34);
+}
+
+.registration-form label {
+  display: block;
+  margin-bottom: 10px;
+  color: #a5a99d;
+  font-family: var(--mono);
+  font-size: 8px;
+  letter-spacing: .13em;
+}
+
+.registration-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 205px;
+  gap: 10px;
+}
+
+.registration-controls input {
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  padding: 0 14px;
+  border: 1px solid rgba(255, 255, 255, .13);
+  border-radius: 2px;
+  outline: none;
+  background: #171a15;
+  color: var(--paper);
+  font: inherit;
+  font-size: 12px;
+  transition: border-color .2s, box-shadow .2s;
+}
+
+.registration-controls input::placeholder {
+  color: #777b71;
+}
+
+.registration-controls input:focus {
+  border-color: rgba(199, 244, 100, .65);
+  box-shadow: 0 0 0 3px rgba(199, 244, 100, .09);
+}
+
+.registration-controls button {
+  display: flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 2px;
+  background: var(--acid);
+  color: #171a13;
+  font-family: var(--display);
+  font-size: 11px;
+  font-weight: 700;
+  transition: filter .2s, opacity .2s, transform .2s;
+}
+
+.registration-controls button:hover:not(:disabled) {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+
+.registration-controls button:disabled {
+  cursor: not-allowed;
+  opacity: .4;
+}
+
+.registration-controls button span:last-child {
+  font-size: 16px;
+}
+
+.registration-hint {
+  margin: 10px 0 0;
+  color: #85897e;
+  font-size: 10px;
+}
+
+.registration-config,
+.registration-status {
+  margin: 14px 0 0;
+  padding: 12px 14px;
+  border: 1px solid rgba(255, 193, 91, .25);
+  background: rgba(255, 193, 91, .07);
+  color: #f0c983;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.registration-config code {
+  color: #ffe1a3;
+  font-family: var(--mono);
+  font-size: 10px;
+}
+
+.registration-status.success {
+  border-color: rgba(199, 244, 100, .3);
+  background: rgba(199, 244, 100, .07);
+  color: #d7f69a;
+}
+
+.registration-status.error {
+  border-color: rgba(255, 116, 95, .3);
+  background: rgba(255, 116, 95, .07);
+  color: #ffb6a8;
+}
+
+.signup-footer {
+  padding-top: 20px;
+}
+
+@media (max-width: 850px) {
+  .signup-hero {
+    min-height: 0;
+  }
+}
+
+@media (max-width: 570px) {
+  .signup-hero {
+    gap: 24px;
+  }
+
+  .signup-product-stage .product-row {
+    gap: 8px;
+  }
+
+  .signup-product-stage .product-card {
+    width: 30%;
+  }
+
+  .signup-product-stage .product-image-wrap {
+    height: 215px;
+  }
+
+  .registration-section {
+    padding: 22px 15px 18px;
+  }
+
+  .registration-number {
+    font-size: 36px;
+  }
+
+  .registration-form {
+    margin-top: 18px;
+    padding: 13px;
+  }
+
+  .registration-controls {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .registration-controls button {
+    min-height: 45px;
+  }
+}
