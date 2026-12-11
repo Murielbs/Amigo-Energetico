@@ -227,3 +227,9 @@
     min-height: 45px;
   }
 }
+
+
+.signup-product-stage .redbull-photo .product-image-wrap img {
+    object-fit: contain;
+    transform: none;
+}
