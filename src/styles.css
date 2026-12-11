@@ -430,7 +430,10 @@ h2 {
   .topbar-tag span { width: 5px; height: 5px; }
   .hero { gap: 24px; padding: 34px 0 26px; }
   .eyebrow { margin-bottom: 16px; font-size: 8px; }
-  h1 { font-size: clamp(48px, 13vw, 70px); }
+  h1 {
+    font-size: clamp(40px, 12.5vw, 68px);
+    letter-spacing: -.075em;
+  }
   .hero-description { margin: 16px 0 23px; font-size: 12px; }
   .hero-stats { gap: 14px; }
   .stat-label { font-size: 7px; }
