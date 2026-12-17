@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import participants from "./participants.js";
-import { GOOGLE_SHEETS_URL } from "./config.js";
+import { DRAW_URL } from "./config.js";
 
 const productImages = [
   { name: "Monster Energy", image: `${import.meta.env.BASE_URL}images/0c2273fc-f778-4612-b5ac-0844dbe29b19.png`, className: "monster-photo" },
@@ -8,10 +8,26 @@ const productImages = [
   { name: "Red Bull Energy Drink", image: `${import.meta.env.BASE_URL}images/red-bull-energy.png`, className: "redbull-photo" },
 ];
 
-function playCanOpening() {
+async function playCanOpening() {
   const audio = new Audio(`${import.meta.env.BASE_URL}sounds/can-opening.ogg`);
   audio.volume = 0.75;
-  audio.play().catch(() => {});
+  await audio.play();
+}
+
+async function getRecipient(person, signal) {
+  const index = participants.indexOf(person);
+  const response = DRAW_URL
+    ? await fetch(DRAW_URL, {
+        method: "POST",
+        body: new URLSearchParams({ action: "draw", name: person }),
+        signal,
+      })
+    : await fetch(`${import.meta.env.BASE_URL}${import.meta.env.DRAW_DIRECTORY}/${index}.json`, { signal });
+
+  if (!response.ok) throw new Error();
+  const { ok, recipient } = await response.json();
+  if (!ok || !participants.includes(recipient) || recipient === person) throw new Error();
+  return recipient;
 }
 
 function initials(name) {
@@ -24,44 +40,48 @@ function App() {
   const [recipient, setRecipient] = useState("");
   const [error, setError] = useState("");
   const [soundEnabled, setSoundEnabled] = useState(true);
-  const animationTimer = useRef(null);
+  const resultPanel = useRef(null);
 
-  useEffect(() => () => window.clearTimeout(animationTimer.current), []);
+  useEffect(() => {
+    if (phase !== "spinning") return;
 
-  async function revealDraw() {
-    if (!selectedPerson || phase === "spinning" || phase === "revealed") return;
+    resultPanel.current?.scrollIntoView({ block: "nearest" });
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), 15000);
+    const startedAt = Date.now();
+    let revealTimer;
+    let cancelled = false;
+
+    getRecipient(selectedPerson, controller.signal)
+      .then((name) => {
+        if (cancelled) return;
+        revealTimer = window.setTimeout(() => {
+          setRecipient(name);
+          setPhase("revealed");
+        }, Math.max(0, 1900 - (Date.now() - startedAt)));
+      })
+      .catch(() => {
+        if (cancelled) return;
+        setError("Não foi possível carregar seu resultado. Confira a conexão e tente novamente.");
+        setPhase("select");
+      });
+
+    return () => {
+      cancelled = true;
+      controller.abort();
+      window.clearTimeout(timeout);
+      window.clearTimeout(revealTimer);
+    };
+  }, [phase, selectedPerson]);
+
+  function revealDraw() {
+    if (!selectedPerson || phase !== "select") return;
     setError("");
     setPhase("spinning");
-    if (soundEnabled) playCanOpening();
-
-    try {
-      const response = await fetch(GOOGLE_SHEETS_URL, {
-        method: "POST",
-        body: new URLSearchParams({ action: "draw", name: selectedPerson }),
-      });
-      if (!response.ok) throw new Error("Não foi possível acessar o sorteio.");
-      const result = await response.json();
-      if (!result.ok || !result.recipient) throw new Error("Não foi possível confirmar seu resultado. Tente novamente.");
-
-      const duration = 1900;
-      const startedAt = Date.now();
-      function finishAnimation() {
-        if (Date.now() - startedAt >= duration) {
-          setRecipient(result.recipient);
-          setPhase("revealed");
-          return;
-        }
-        animationTimer.current = window.setTimeout(finishAnimation, 90);
-      }
-      finishAnimation();
-    } catch (requestError) {
-      setError(requestError.message || "Falha ao buscar seu resultado.");
-      setPhase("select");
-    }
+    if (soundEnabled) playCanOpening().catch(() => {});
   }
 
   function resetDevice() {
-    window.clearTimeout(animationTimer.current);
     setSelectedPerson("");
     setRecipient("");
     setError("");
@@ -105,12 +125,21 @@ function App() {
           <div className="participant-panel">
             <p className="panel-label">SELECIONE SEU NOME</p>
             <div className="participant-grid">{participants.map((person, index) => <button className={`participant-option${selectedPerson === person ? " is-selected" : ""}`} type="button" key={person} onClick={() => { if (phase === "select") setSelectedPerson(person); }} aria-pressed={selectedPerson === person} disabled={phase !== "select"}><span className="participant-avatar"><span>{initials(person)}</span><span className="avatar-index">{String(index + 1).padStart(2, "0")}</span></span><span className="participant-label">{person}</span><span className="participant-check" aria-hidden="true">{selectedPerson === person ? "✓" : "↗"}</span></button>)}</div>
-            {phase === "select" ? <button type="button" className="reveal-button" onClick={revealDraw} disabled={!selectedPerson}><span>Revelar meu sorteado</span><span className="button-arrow" aria-hidden="true">↗</span></button> : <button type="button" className="reveal-button replay-button" onClick={resetDevice}><span>Voltar ao início</span><span className="button-arrow" aria-hidden="true">↗</span></button>}
+            {phase === "revealed" ? (
+              <button type="button" className="reveal-button replay-button" onClick={resetDevice}>
+                <span>Voltar ao início</span><span className="button-arrow" aria-hidden="true">↗</span>
+              </button>
+            ) : (
+              <button type="button" className="reveal-button" onClick={revealDraw} disabled={!selectedPerson || phase === "spinning"}>
+                <span>{phase === "spinning" ? "Sorteando…" : "Revelar meu sorteado"}</span>
+                <span className="button-arrow" aria-hidden="true">↗</span>
+              </button>
+            )}
             <label className="sound-toggle"><input type="checkbox" checked={soundEnabled} onChange={(event) => setSoundEnabled(event.target.checked)} /> Som de abertura da lata</label>
             {error && <p className="registration-status error" role="alert">{error}</p>}
             <p className="panel-footnote"><span className="lock-icon" aria-hidden="true">✳</span> Seu resultado fica guardado para que ninguém tire o mesmo nome.</p>
           </div>
-          <div className={`result-panel${phase === "revealed" ? " is-revealed" : ""}`} aria-live="polite" aria-atomic="true">
+          <div ref={resultPanel} className={`result-panel${phase === "revealed" ? " is-revealed" : ""}`} aria-live="polite" aria-atomic="true">
             <div className="result-topline"><span>SEU RESULTADO</span><span className="live-dot" /></div>
             <div className={`result-display${phase === "spinning" ? " is-spinning" : ""}`} key={phase === "revealed" ? recipient : phase}>
               {phase === "select" && <><span className="result-symbol" aria-hidden="true">?</span><p>Seu nome surpresa<br />está esperando.</p></>}
@@ -120,7 +149,7 @@ function App() {
             <div className="result-footer"><span>DESTINO DEFINIDO</span><span>NINGUÉM TIRA A SI MESMO <b>↗</b></span></div>
           </div>
         </div>
-        <p className="privacy-note">Cada pessoa recebe um resultado único e fixo. O site mostra apenas o resultado de quem se identificou; o mapa completo não é enviado ao navegador.</p>
+        <p className="privacy-note">Cada pessoa recebe um resultado único e fixo. Para manter a surpresa, consulte apenas o seu nome e toque em “Voltar ao início” antes de passar o celular.</p>
       </section>
       <footer className="site-footer"><span className="footer-brand">AMIGO SECRETO <b>TURBO</b></span><span className="footer-rule">UMA LATA. UMA SURPRESA. BOA FESTA.</span><span className="photo-credit">Imagens Monster fornecidas pela organização. · Red Bull: <a href="https://www.redbull.com/us-en/energydrink/products/red-bull-energy-drink" target="_blank" rel="noreferrer">Red Bull GmbH</a> · Som: <a href="https://commons.wikimedia.org/wiki/File:Audio_recording_opening_soda_beverage_can.ogg" target="_blank" rel="noreferrer">Staile / Wikimedia Commons</a> (<a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noreferrer">CC BY 3.0</a>)</span></footer>
     </main>

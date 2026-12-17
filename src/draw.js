@@ -1,3 +1,6 @@
+// Valor aleatório escolhido uma vez para esta edição. Mantenha-o nas republicações.
+const DRAW_SEED = "144ca49c8df06101";
+
 function createRandom(seed) {
   let state = seed >>> 0;
 
@@ -43,7 +46,7 @@ export function createAssignments(participants) {
     throw new Error("Remova os nomes repetidos da lista de participantes.");
   }
 
-  const random = createRandom(hashNames(names));
+  const random = createRandom(hashNames([DRAW_SEED, ...names]));
 
   for (let attempt = 0; attempt < 1000; attempt += 1) {
     const recipients = shuffle(names, random);
