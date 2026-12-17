@@ -334,6 +334,9 @@ h2 {
 .replay-button { background: #2b3026; color: var(--paper); }
 .panel-footnote { display: flex; align-items: center; gap: 7px; margin: 12px 0 0; color: #85897e; font-size: 9px; }
 .lock-icon { color: var(--acid); font-size: 12px; }
+.sound-toggle { display: flex; align-items: center; gap: 7px; margin-top: 12px; color: #a5a99b; font-size: 10px; cursor: pointer; }
+.sound-toggle input { accent-color: var(--acid); }
+.participant-panel .registration-status { margin: 10px 0 0; color: #ff9d8f; font-size: 11px; line-height: 1.5; }
 
 .result-panel {
   display: flex;
