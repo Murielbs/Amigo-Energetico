@@ -12,7 +12,6 @@ const participants = [
   "Anne",
   "Ivson",
   "Katia",
-  "Marcela",
   "Rebeca",
 ];
 

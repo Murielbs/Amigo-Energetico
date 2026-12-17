@@ -1,5 +1,5 @@
 // Valor aleatório escolhido uma vez para esta edição. Mantenha-o nas republicações.
-const DRAW_SEED = "144ca49c8df06101";
+const DRAW_SEED = "37d1133b2b138ee3f4a042c9466eb767";
 
 function createRandom(seed) {
   let state = seed >>> 0;

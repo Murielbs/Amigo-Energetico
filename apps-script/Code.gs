@@ -13,10 +13,9 @@ const PARTICIPANTS = [
   "Anne",
   "Ivson",
   "Katia",
-  "Marcela",
   "Rebeca",
 ];
-const ASSIGNMENTS_KEY = "secret_draw_assignments_v1";
+const ASSIGNMENTS_KEY = "secret_draw_assignments_v2";
 
 function doPost(event) {
   const action = String(event && event.parameter ? event.parameter.action : "");

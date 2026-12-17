@@ -120,7 +120,14 @@ function App() {
       </section>
 
       <section className="draw-section" aria-labelledby="draw-title">
-        <div className="section-topline"><div><p className="eyebrow"><span className="eyebrow-line" /> É A SUA VEZ</p><h2 id="draw-title">Quem está no comando?</h2><p className="section-description">Escolha seu nome e revele o resultado com o celular só para você.</p></div><span className="step-marker"><span>01</span> / 02</span></div>
+        <div className="section-topline">
+          <div>
+            <p className="eyebrow"><span className="eyebrow-line" /> É A SUA VEZ</p>
+            <h2 id="draw-title">Novo sorteio com {participants.length} participantes</h2>
+            <p className="section-description">O sorteio anterior foi cancelado. Escolha seu nome para ver o novo resultado, mesmo que já tenha participado.</p>
+          </div>
+          <span className="step-marker"><span>01</span> / 02</span>
+        </div>
         <div className="draw-grid">
           <div className="participant-panel">
             <p className="panel-label">SELECIONE SEU NOME</p>
