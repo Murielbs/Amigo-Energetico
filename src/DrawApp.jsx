@@ -3,9 +3,9 @@ import participants from "./participants.js";
 import { GOOGLE_SHEETS_URL } from "./config.js";
 
 const productImages = [
-  { name: "Monster Energy", image: "/images/0c2273fc-f778-4612-b5ac-0844dbe29b19.png", className: "monster-photo" },
-  { name: "Monster Mango Loco", image: "/images/31901baf-d148-4214-b685-e0332a3a2f89.png", className: "mango-photo" },
-  { name: "Red Bull Energy Drink", image: "/images/red-bull-energy.png", className: "redbull-photo" },
+  { name: "Monster Energy", image: `${import.meta.env.BASE_URL}images/0c2273fc-f778-4612-b5ac-0844dbe29b19.png`, className: "monster-photo" },
+  { name: "Monster Mango Loco", image: `${import.meta.env.BASE_URL}images/31901baf-d148-4214-b685-e0332a3a2f89.png`, className: "mango-photo" },
+  { name: "Red Bull Energy Drink", image: `${import.meta.env.BASE_URL}images/red-bull-energy.png`, className: "redbull-photo" },
 ];
 
 function playCanOpening() {
@@ -128,3 +128,4 @@ function App() {
 }
 
 export default App;
+
